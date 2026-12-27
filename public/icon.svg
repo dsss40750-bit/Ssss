@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="smax">
+  <defs>
+    <linearGradient id="smax-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9" />
+      <stop offset="55%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+    <linearGradient id="smax-page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f0f9ff" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#smax-bg)" />
+  <!-- Document Card -->
+  <path
+    d="M148 104h154l76 76v228a24 24 0 0 1-24 24H148a24 24 0 0 1-24-24V128a24 24 0 0 1 24-24z"
+    fill="url(#smax-page)"
+  />
+  <!-- Folded Corner -->
+  <path d="M302 104v56a20 20 0 0 0 20 20h56z" fill="#bae6fd" />
+  <!-- Bookmark Ribbon -->
+  <path d="M178 104h42v106l-21-16-21 16V104z" fill="#f59e0b" />
+  <!-- Academic Text Lines -->
+  <rect x="172" y="236" width="152" height="18" rx="9" fill="#0284c7" opacity="0.9" />
+  <rect x="172" y="276" width="168" height="14" rx="7" fill="#64748b" opacity="0.45" />
+  <rect x="172" y="308" width="136" height="14" rx="7" fill="#64748b" opacity="0.45" />
+  <rect x="172" y="340" width="112" height="14" rx="7" fill="#64748b" opacity="0.35" />
+  <!-- Highlight Pin Dot -->
+  <circle cx="332" cy="347" r="22" fill="#0ea5e9" />
+  <path d="M323 347l6 6 12-13" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

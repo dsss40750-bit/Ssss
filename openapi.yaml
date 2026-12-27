@@ -1,0 +1,100 @@
+openapi: 3.1.0
+info:
+  title: smax Cloud API
+  version: 1.0.0
+  description: OpenAPI 3.1 contract for smax Cloud (sync, consents, indexing, grounded AI, translation, language packs).
+servers:
+  - url: /v1
+paths:
+  /health:
+    get:
+      summary: Service health check
+      responses:
+        '200':
+          description: Service healthy
+  /config:
+    get:
+      summary: Feature flags, quotas, minimum app version, and legal links
+      responses:
+        '200':
+          description: Cloud configuration
+  /consents:
+    get:
+      summary: List user consents
+      responses:
+        '200':
+          description: Consent records
+    post:
+      summary: Grant or revoke a privacy consent
+      responses:
+        '200':
+          description: Updated consent record
+  /documents/{id}/index:
+    post:
+      summary: Chunk and index document pages (requires ai_document consent)
+      responses:
+        '200':
+          description: Indexed chunk count
+        '403':
+          description: ai_consent_required
+  /documents/{id}/search:
+    get:
+      summary: Hybrid Arabic-normalized search within indexed document chunks
+      responses:
+        '200':
+          description: Matching chunks
+  /documents/{id}:
+    delete:
+      summary: Delete document index and chunks from Cloud
+      responses:
+        '200':
+          description: Deleted
+  /ai/ask:
+    post:
+      summary: Grounded Q&A over indexed document chunks with strict page citations
+      responses:
+        '200':
+          description: Answer with verified citations or noSource notice
+        '403':
+          description: ai_consent_required
+  /ai/summarize:
+    post:
+      summary: Summarize indexed document with page citations
+      responses:
+        '200':
+          description: Summary with verified citations
+  /ai/flashcards:
+    post:
+      summary: Generate study flashcards grounded in indexed document pages
+      responses:
+        '200':
+          description: Generated flashcards with source pages
+  /ai/conversations/{id}:
+    delete:
+      summary: Delete AI conversation history for a document
+      responses:
+        '200':
+          description: Deleted
+  /translations:
+    post:
+      summary: Translate selected paragraph via TranslateProvider (no logging)
+      responses:
+        '200':
+          description: Translated text
+  /language-packs:
+    get:
+      summary: List downloadable offline dictionary/language packs
+      responses:
+        '200':
+          description: Language pack manifests
+  /sync/changes:
+    get:
+      summary: Pull entity changes since cursor
+      responses:
+        '200':
+          description: Paginated changes
+    post:
+      summary: Push entity changes with ownership and rev conflict resolution
+      responses:
+        '200':
+          description: Sync result
